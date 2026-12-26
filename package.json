@@ -1,11 +1,22 @@
 {
   "name": "get-param-by-name",
-  "version": "1.0.4",
+  "version": "2.0.0",
   "description": "A JavaScript utility for retrieving a parameter value by name from a URL.",
-  "main": "dist/index.js",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "types": "./index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts"
+  ],
+  "sideEffects": false,
   "scripts": {
-    "test": "jest",
-    "build": "babel src --out-dir dist"
+    "test": "node --test"
   },
   "repository": {
     "type": "git",
@@ -22,23 +33,5 @@
   "bugs": {
     "url": "https://github.com/mhfen/get-param-by-name/issues"
   },
-  "homepage": "https://github.com/mhfen/get-param-by-name#readme",
-  "devDependencies": {
-    "babel-cli": "^6.26.0",
-    "babel-core": "^6.26.3",
-    "babel-jest": "^23.6.0",
-    "babel-preset-env": "^1.7.0",
-    "jest": "^23.6.0"
-  },
-  "jest": {
-    "moduleFileExtensions": [
-      "js"
-    ],
-    "transform": {
-      "^.+\\.js$": "<rootDir>/node_modules/babel-jest"
-    },
-    "moduleNameMapper": {
-      "^~/(.*)$": "<rootDir>/$1"
-    }
-  }
+  "homepage": "https://github.com/mhfen/get-param-by-name#readme"
 }
