@@ -1,12 +1,11 @@
 # get-param-by-name
 [![npm](https://img.shields.io/npm/v/get-param-by-name.svg)](https://www.npmjs.com/package/get-param-by-name)
-![CircleCI (all branches)](https://img.shields.io/circleci/project/github/mhfen/get-param-by-name/master.svg)
+[![test](https://github.com/mhfen/get-param-by-name/actions/workflows/test.yml/badge.svg)](https://github.com/mhfen/get-param-by-name/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-
 
 A JavaScript utility for retrieving a parameter value by name from a URL.
 
-Please note: this package is really only needed if you have Internet Explorer support. [URLSearchParams](https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams) is the standard way to get a param by name.
+A thin wrapper over [URLSearchParams](https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams) that also reads hash-routed URLs (`/#/route?id=1`) and defaults to the current page.
 
 ## Install
 
@@ -23,27 +22,21 @@ $ yarn add get-param-by-name
 ```javascript
 import getParamByName from 'get-param-by-name';
 
-const value = getParamByName(YOUR_PARAM_TO_SEARCH, URL);
+getParamByName('id');                           // from location.href
+getParamByName('id', 'https://x.com/?id=42');   // '42'
+getParamByName('id', 'https://x.com/#/a?id=7'); // '7'
+getParamByName('id', 'https://x.com/?id');      // ''
+getParamByName('id', 'https://x.com/');         // null
 ```
+
+Zero dependencies. Ships as an ES module with TypeScript types.
 
 ## Contributing
 
 Create an Issue if there is not already one created. Open up a Pull Request against `master` with your fix branch.
 
-### Install Dependencies
+### Run Tests (Node 20+)
 
 ```bash
-$ yarn
-```
-
-### Run Tests
-
-```bash
-$ yarn test
-```
-
-### Run a babel transpile
-
-```bash
-$ yarn build
+$ npm test
 ```
