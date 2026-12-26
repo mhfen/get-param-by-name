@@ -43,6 +43,17 @@ test('finds params in hash-routed URLs', () => {
   assert.equal(getParamByName('id', 'http://x/?a=1#/route?id=42'), '42');
 });
 
+test('finds params in hash fragments', () => {
+  const url = 'https://example.com/callback#access_token=abc&state=xyz';
+  assert.equal(getParamByName('state', url), 'xyz');
+  assert.equal(getParamByName('access_token', url), 'abc');
+});
+
+test('does not treat a plain anchor as a param', () => {
+  assert.equal(getParamByName('section', 'http://x/#section'), null);
+  assert.equal(getParamByName('route', 'http://x/#/route'), null);
+});
+
 test('prefers the query over the hash', () => {
   assert.equal(getParamByName('id', 'http://x/?id=1#/route?id=2'), '1');
 });
